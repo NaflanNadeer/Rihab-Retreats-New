@@ -139,6 +139,7 @@ All photos were resized to ≤1920 px and converted to WebP (quality 80) from `D
 | `maha-pergola.webp` | 4:3 crop of `maha camp 4` | Retreats slider, Al Maha |
 | `stone-pool.webp` + `stone-pool-water.png` | `stone chalets heated swimming pool` + a hand-drawn water mask. The mask is also inlined in the CSS as `--water`, because Chrome blocks CSS masks over `file://` | Retreats slider, Stone (water ripple); amenities "Heated pool" (replaces the missing `stone-1`) |
 | `ghatha-night`, `ghatha-room`, `stone-bed-2`, `stone-lounge`, `stone-bed-3` | Clean-named copies of `ghatha resort`, `ghatha resort 10`, `stone chalet 1/2/3` | Retreats (Events), gallery slider |
+| `maha-kitchen.webp` | `maha camp 4` resized to 1080×1440 | "The evening is yours" detail image (replaces `maha-3`) |
 | `logo-mark.png` | 2026 folder | Favicon (CSS uses the embedded copy) |
 
 Section-specific swaps (Dec 2026): the quote ("made for families") uses `ghadha-3` (lawn majlis), and the amenities "Fire pit" slide uses `hero-day`.

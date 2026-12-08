@@ -96,7 +96,11 @@ html:not(.js) .pre{display:none}
 .pre-l{left:14vw}.pre-r{right:13vw}
 .pre-ring{position:absolute;left:50%;top:0;width:0;height:0;border:1px solid rgba(243,243,236,.18);border-bottom:0;border-radius:999px 999px 0 0;z-index:1;pointer-events:none}
 .pre-window{position:absolute;left:50%;top:50%;width:0;height:0;transform:translate(-50%,-50%);overflow:hidden;border-radius:999px 999px 0 0;z-index:2}
-.pre-window img{position:absolute;left:50%;top:50%;width:100vw;height:100vh;max-width:none;object-fit:cover;transform:translate(-50%,-50%)}
+/* the arch is a window onto the hero photo, framed exactly like #heroDay (full width, top-aligned); fx: intro() keeps it still */
+.pre-window img{position:absolute;left:0;top:0;width:100vw;height:max(100vh,calc(100vw / 1.1117));max-width:none;object-fit:cover}
+/* nothing in the preloader shows until its animation starts (no flash on load) */
+html.js .pre-title,html.js .pre-side,html.js .pre-mark,html.js .pre-foot{opacity:0}
+html.no-motion .pre-title,html.no-motion .pre-side,html.no-motion .pre-mark,html.no-motion .pre-foot{opacity:1}
 .pre-foot{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);text-align:center;display:grid;gap:14px;justify-items:center}
 .pre-foot .vline{height:9vh}
 
@@ -149,10 +153,10 @@ body.ui-light [data-ui]{color:var(--ink)}
 .toggle.day .toggle-line b{right:50%}
 .hero-cta{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%)}
 
-.orb{position:absolute;left:50%;top:0;width:200vmax;height:200vmax;border-radius:50%;background:var(--sky);transform:translate(-50%,100vh);z-index:4;color:var(--ink);will-change:transform}
+.orb{position:absolute;left:50%;top:0;width:max(102vw,100vh);height:max(102vw,100vh);border-radius:50%;background:var(--sky);transform:translate(-50%,100vh);z-index:4;color:var(--ink);will-change:transform}
 .orb-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.orb-arc text{fill:var(--ink);font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:5px}
-.orb-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;text-align:center;color:var(--ink);display:grid;gap:3vh;justify-items:center;opacity:0}
+.orb-arc text{fill:var(--ink);font-family:var(--display);font-size:34px;text-transform:uppercase;letter-spacing:.5px;word-spacing:88px}
+.orb-copy{pointer-events:none;position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:5;text-align:center;color:var(--ink);display:grid;gap:3vh;justify-items:center;opacity:0}
 .orb-k{display:flex;align-items:center;gap:18px}
 .orb-k .mark{font-size:14px}
 .orb-copy .vline{height:16vh}
@@ -177,16 +181,19 @@ body.ui-light [data-ui]{color:var(--ink)}
 .pager-bar b{position:absolute;left:0;top:0;height:1px;background:currentColor;width:100%;transform-origin:0 50%;transform:scaleX(.33);transition:transform .9s var(--ease-io)}
 .reasons-texts{max-width:clamp(300px,30vw,560px)}
 .reasons-cap{margin-top:1vh}
-.reasons-tall{position:relative;width:clamp(240px,28vw,520px);height:70vh;margin:6vh 0 0 9vw;overflow:hidden}
-.reasons-tall img,.quote-media img,.bleed-media img,.detail-img img,.gal-a img,.gal-b img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
+.bleed-media img,.detail-img img,.detail-img video{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
 
 /* =========================================================
    3. QUOTE
    ========================================================= */
-.quote{position:relative;height:100vh;overflow:hidden;color:var(--white)}
-.quote-media{position:absolute;inset:0;overflow:hidden}
-.quote-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(23,35,59,0) 30%,rgba(23,35,59,.55))}
-.quote-copy{position:absolute;right:12vw;top:50%;transform:translateY(-35%);width:min(36vw,640px);z-index:2}
+/* the section colour is the sky of the cut-out photo below it */
+.quote{position:relative;overflow:hidden;background:var(--sky);color:var(--ink);padding-top:8vh}
+.quote-copy{position:absolute;right:7vw;bottom:7vh;z-index:2;width:min(34vw,600px);color:var(--white);text-shadow:0 1px 14px rgba(23,35,59,.35)}
+.quote-media{position:relative;z-index:1}
+/* shade only behind the quote, bottom right: the sky stays untouched */
+.quote-media::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 82% 88%,rgba(23,35,59,.62),rgba(23,35,59,0));pointer-events:none}
+.quote-media img{display:block;width:100%;height:auto}
+.quote .fx-birds{inset:0 0 auto;height:40%}
 .quote-mark{display:block;font-family:var(--display);font-size:clamp(60px,5vw,100px);line-height:.6;height:.4em}
 .quote-text{font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,2vw,38px);line-height:1.02;margin-bottom:3vh}
 
@@ -202,7 +209,7 @@ body.ui-light [data-ui]{color:var(--ink)}
    5. JOURNEY (horizontal)
    ========================================================= */
 .journey{background:var(--cream);overflow:hidden}
-.journey-pin{height:100vh;height:100svh;display:flex;align-items:center}
+.journey-pin{position:relative;height:100vh;height:100svh;display:flex;align-items:center}
 .journey-track{display:flex;align-items:center;gap:6vw;padding:0 10vw;height:100%;will-change:transform}
 .j-panel{flex:0 0 auto}
 .j-title{position:relative;width:auto;white-space:nowrap;padding-right:2vw}
@@ -231,7 +238,27 @@ body.ui-light [data-ui]{color:var(--ink)}
    ========================================================= */
 .bleed{position:relative;height:110vh;overflow:hidden;color:var(--white)}
 .bleed-media{position:absolute;inset:0;overflow:hidden}
-.bleed-cap{position:absolute;left:12vw;top:12vh}
+/* bleed clouds (ERA-style marquee): six original cloud banks in two rows drift over the sky, the top fades into the cream above */
+.bleed-clouds{position:absolute;left:0;right:0;top:0;height:80%;z-index:1;pointer-events:none}
+.bc-row{position:absolute;left:0;width:100%}
+.bc-track{display:flex;align-items:flex-start;width:max-content;animation:bcDrift var(--d) linear infinite;will-change:transform}
+.bc-track img{flex:none;width:var(--w);height:auto;margin-right:var(--gap);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+.bc-row--1{top:-4%;--w:78vw;--gap:-24vw;--d:70s}
+.bc-row--2{top:12%;--w:62vw;--gap:-14vw;--d:48s}
+.bc-row--2 .bc-track{animation-delay:-20s}
+@keyframes bcDrift{to{transform:translateX(-50%)}}
+.bleed .fx-sky{background:linear-gradient(to bottom,#4a93c8 0%,#68a9d6 30%,#94c3e2 48%,#c6dfec 60%,#e2edf0 72%)!important;animation:none!important;width:100%!important}
+.bleed-fade{position:absolute;left:0;right:0;top:0;height:28%;z-index:2;pointer-events:none;background:linear-gradient(to bottom,var(--cream) 0%,rgba(243,243,236,.85) 18%,rgba(243,243,236,0) 100%)}
+/* ERA-style place caption at the bottom of the photo: thin line, caps place name, two light lines */
+.bleed-loc{position:absolute;left:68vw;bottom:13vh;z-index:3;display:flex;align-items:stretch;gap:14px;color:var(--white);text-shadow:0 1px 14px rgba(23,35,59,.35)}
+.bleed-loc .vline{height:auto;margin:0;opacity:.7}
+.bleed-loc div{display:grid;gap:2.4vh;align-content:start;padding:2px 0 0}
+.bleed-loc-l{font-family:var(--body);font-size:clamp(13px,1vw,17px);line-height:1.2}
+/* the blue retreats panel rises into the photo with angled corners (like ERA) */
+.retreats{position:relative;z-index:2}
+.retreats::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:42px;margin-bottom:-1px;background:var(--sky);clip-path:polygon(42px 0,calc(100% - 42px) 0,100% 100%,0 100%);pointer-events:none}
+@media (max-width:900px){.bc-row--1{--w:150vw;--gap:-50vw}.bc-row--2{--w:120vw;--gap:-35vw}}
+@media (prefers-reduced-motion:reduce){.bc-track{animation:none!important}}
 
 /* =========================================================
    7. RETREATS (sky)
@@ -245,7 +272,24 @@ body.ui-light [data-ui]{color:var(--ink)}
 .rt-stats dd{font-family:var(--display);font-size:clamp(26px,2.3vw,44px);line-height:1.1;display:flex;align-items:center;gap:10px}
 .rt-stats dd.sm{font-size:clamp(20px,1.5vw,28px);text-transform:uppercase}
 .dash{display:inline-block;width:28px;height:1px;background:currentColor;opacity:.6}
-.rt-view{width:clamp(260px,25vw,480px);aspect-ratio:4/5}
+.rt-view{width:clamp(240px,22vw,420px);aspect-ratio:3/4}
+.slide video{display:block;width:100%;height:100%;object-fit:cover}
+.rt-video[src*="ghatha"]{object-position:50% 100%}  /* the 3:4 crop keeps the bottom, which removes the price text burned into the top of this clip */
+/* ERA-style slide (desktop): one screen, tall image centred, giant title over its lower part, stats left, text right, pager under the image */
+@media (min-width:901px){
+  .retreats{padding-top:4vh}
+  .rt-stage{position:relative;height:100vh;min-height:560px}
+  .rt-body{display:block;position:absolute;inset:0;margin:0;max-width:none}
+  .rt-view{position:absolute;left:50%;top:6vh;height:79vh;width:auto;aspect-ratio:3/4;transform:translateX(-50%)}
+  .rt-stats{position:absolute;right:calc(50% + 29.6vh + 5vw);top:35vh;white-space:nowrap}
+  .rt-stats dl{padding-left:0;justify-self:start}
+  .rt-texts{position:absolute;left:calc(50% + 29.6vh + 5vw);top:35vh;width:min(330px,calc(50% - 29.6vh - 11vw))}
+  .rt-head{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .rt-titles{position:absolute;left:0;right:0;bottom:15vh}
+  .rt-title{font-size:clamp(60px,7.4vw,150px);line-height:.8}
+  .rt-head .pager{position:absolute;left:0;right:0;top:88vh;margin:0;pointer-events:auto}
+  .rt-line{margin-top:8vh}
+}
 .rt-texts{max-width:330px}
 .rt-text{display:grid;gap:22px;justify-items:start}
 .rt-line{height:14vh;margin:12vh auto 4vh}
@@ -274,40 +318,59 @@ body.ui-light [data-ui]{color:var(--ink)}
 /* =========================================================
    9. EVENING + DETAIL
    ========================================================= */
-.evening{background:var(--cream);padding:10vh 0 0}
-.evening-wipe{display:grid;place-items:center;min-height:90vh}
+.evening{background:var(--cream);padding:4vh 0 0}
+/* ERA-style hand-off: the title rises inside the amenities' cream circle (the section overlaps the last screen of that pin; its top is see-through) */
+html:not(.no-motion) .evening{position:relative;z-index:6;margin-top:-100vh;background:linear-gradient(to bottom,transparent 100vh,var(--cream) 100vh)}
+.evening-wipe{display:grid;place-items:start center;padding-bottom:8vh}
 .tower{position:relative;display:grid;justify-items:center;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(70px,10.6vw,210px);line-height:.84;text-align:center}
 .tower .script{font-size:.9em;margin-top:-.15em;transform:rotate(-10deg) translateX(-.2em)}
-.detail{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:16vh 0 18vh}
-.detail-block{position:relative;background:var(--plum);height:min(78vh,820px);width:46vw}
-.detail-img{position:absolute;right:-8vw;top:8vh;width:clamp(240px,24vw,460px);height:calc(100% - 16vh);overflow:hidden}
-.detail-copy{display:grid;gap:4vh;padding-right:12vw;padding-left:6vw;justify-items:start}
-.detail-copy .body{color:var(--ink-60);max-width:380px}
+/* evening detail (ERA layout): plum block flush left and set lower, photo bleeding off the right edge at the top,
+   headline under the photo, paragraph and ring button stepped to the right, short list under the block */
+.detail{display:grid;grid-template-columns:40vw 1fr;grid-template-rows:auto 1fr;padding:6vh 0 16vh}
+.detail-hero{position:relative;grid-column:2;grid-row:1;justify-self:end;width:40vw;aspect-ratio:1.44;overflow:hidden}
+.detail-hero img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.detail-left{grid-column:1;grid-row:1/3;margin-top:9.8vw}
+.detail-block{position:relative;background:var(--plum);width:40vw;height:60vw;max-height:150vh}
+.detail-img{position:absolute;left:50%;transform:translateX(-50%);top:19%;width:57.5%;height:56.5%;overflow:hidden}
+.detail-list{margin:1.6vw 0 0 22vw}
+.detail-copy{grid-column:2;grid-row:2;display:grid;justify-items:start;padding:2.2vw 6vw 0 10.5vw}
+.detail-title{font-size:clamp(22px,2.3vw,44px);line-height:1;max-width:37vw}
+.detail-text{color:var(--ink-60);max-width:max(240px,18vw);margin:6vw 0 0 19vw}
+.detail-btn{margin:6vw 0 0 12vw}
 .tick{display:grid;gap:6px}
 .tick li::before{content:"— ";opacity:.6}
 
 /* =========================================================
    10. GALLERY
    ========================================================= */
-.gallery{background:var(--cream);padding:0 0 18vh}
+.gallery{background:var(--cream);padding:0 0 2vh}
 .gal-wide{margin-left:11vw;width:min(56vw,1080px)}
 .gal-wide .slider-view{aspect-ratio:16/10}
 .gal-wide .pager{justify-content:flex-start}
-.gal-pair{position:relative;display:flex;justify-content:flex-end;gap:2vw;padding-right:11vw;margin-top:-14vh}
-.gal-a{position:relative;width:clamp(200px,19vw,360px);height:58vh;overflow:hidden;margin-top:18vh}
-.gal-b{position:relative;width:clamp(220px,22vw,420px);height:66vh;overflow:hidden}
 
 /* =========================================================
    11. HOSPITALITY
    ========================================================= */
-.hosp{position:relative;color:var(--white);background:var(--ink)}
-.hosp-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
-.hosp-media{position:absolute;inset:0}
-.hosp-media img{width:100%;height:100%;object-fit:cover}
-.hosp-media::after{content:"";position:absolute;inset:0;background:rgba(23,35,59,.15);transition:background .6s}
-.hosp-word{position:absolute;left:50%;top:8vh;transform:translateX(-50%);font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(80px,16.4vw,330px);line-height:.85;white-space:nowrap;z-index:2}
-.hosp-copy{position:absolute;left:12vw;top:50%;transform:translateY(-50%);width:min(38vw,640px);display:grid;gap:4vh;justify-items:start;z-index:2;opacity:0}
-.hosp-copy .h3{font-size:clamp(24px,2vw,38px)}
+/* hospitality (ERA "architecture" style): two panels of one photo rise into a cream frame, join, open to full screen; title, then the story */
+.hosp{position:relative;color:var(--white);background:var(--cream)}
+.hosp-pin{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--cream)}
+.hosp-win{position:absolute;inset:0}
+/* the cream frame is see-through and the section tucks 16vh under the gallery's end, so there is no blank band above the panels */
+html:not(.no-motion) .hosp,html:not(.no-motion) .hosp-pin{background:transparent}
+html:not(.no-motion) .hosp{margin-top:-16vh;z-index:1}
+.hosp-half{position:absolute;inset:0;overflow:hidden;will-change:clip-path,transform}
+.hosp-half img{position:absolute;left:0;top:0;width:100%;height:118%;object-fit:cover;will-change:transform}
+.hosp-half--l{clip-path:inset(18.5% 50.3% 18.5% 22%)}
+.hosp-half--r{clip-path:inset(18.5% 22% 18.5% 50.3%)}
+.hosp-shade{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(to top,rgba(23,35,59,.72),rgba(23,35,59,0) 60%),linear-gradient(to bottom,rgba(23,35,59,.35),rgba(23,35,59,0) 35%)}
+.hosp-plant{z-index:3;width:clamp(260px,32vw,600px)}
+.hosp-plant--l{left:2vw;bottom:-6vh;transform:scaleX(-1)}
+.hosp-plant--r{right:0;bottom:2vh}
+.hosp-word{position:absolute;left:50%;top:3vh;transform:translateX(-50%);font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(80px,15.6vw,320px);line-height:.85;white-space:nowrap;z-index:2;opacity:0}
+.hosp-copy{position:absolute;left:12vw;bottom:14vh;width:min(36vw,620px);display:grid;gap:3.2vh;justify-items:start;z-index:2;opacity:0}
+.hosp-copy .h3{font-size:clamp(22px,1.9vw,36px)}
+.hosp-rule{display:block;width:44px;height:1px;background:var(--white);opacity:.8}
+.hosp-btn{position:absolute;right:16vw;bottom:14vh;z-index:2;opacity:0}
 
 /* =========================================================
    12. FACTS / FAQ
@@ -375,8 +438,8 @@ body.ui-light [data-ui]{color:var(--ink)}
   .toggle-line{min-width:30px}
   .hero-cta{bottom:6vh}
   .reasons-texts{max-width:86vw}
-  .reasons-tall{width:60vw;height:50vh;margin-left:8vw}
-  .quote-copy{left:8vw;right:8vw;width:auto;top:auto;bottom:10vh;transform:none}
+  .quote-copy{position:relative;right:auto;bottom:auto;margin:4vh 8vw 0;width:auto;color:var(--ink);text-shadow:none}
+  .quote-media::after{display:none}
   .concept-text{max-width:90vw;font-size:30px}
   .concept-small{max-width:80vw}
   .journey-pin{height:auto;display:block}
@@ -400,20 +463,36 @@ body.ui-light [data-ui]{color:var(--ink)}
   .statement{max-width:90vw;font-size:30px}
   .amen-list{right:8vw;top:14vh}
   .amen-texts{left:8vw;right:8vw;width:auto}
-  .detail{grid-template-columns:1fr;gap:10vh}
-  .detail-block{width:78vw;height:60vh}
-  .detail-img{right:-14vw;width:56vw}
-  .detail-copy{padding:0 8vw}
+  .detail{grid-template-columns:1fr;grid-template-rows:none;gap:6vh}
+  .detail-hero{grid-column:1;grid-row:auto;width:86vw}
+  .detail-left{grid-column:1;grid-row:auto;margin-top:0}
+  .detail-block{width:86vw;height:110vw}
+  .detail-list{margin:4vw 0 0 8vw}
+  .detail-copy{grid-column:1;grid-row:auto;padding:0 8vw}
+  .detail-title{max-width:none}
+  .detail-text,.detail-btn{margin:4vh 0 0}
   .gal-wide{margin-left:6vw;width:88vw}
-  .gal-pair{padding-right:6vw;margin-top:6vh}
-  .gal-a{width:40vw;height:40vh;margin-top:10vh}
-  .gal-b{width:44vw;height:46vh}
-  .hosp-word{font-size:18vw;top:14vh}
-  .hosp-copy{left:8vw;right:8vw;width:auto}
+  .hosp-word{font-size:18vw;top:12vh}
+  .hosp-copy{left:8vw;right:8vw;width:auto;bottom:26vh}
+  .hosp-btn{right:8vw;bottom:8vh}
+  .hosp-plant{width:44vw}
   .fact-q{font-size:32px}
   .foot-phone{font-size:13vw}
   .foot-base{left:6vw;right:6vw;flex-direction:column;align-items:center;text-align:center}
   .pre-side{display:none}
+  /* phones: hero tagline on one row, day/night toggle centred under it */
+  .hero-row{grid-template-columns:1fr 1fr;row-gap:2.6vh}
+  .hero-row .hero-side:first-child{grid-column:1;grid-row:1}
+  .hero-row .hero-side:last-child{grid-column:2;grid-row:1}
+  .hero-row .toggle{grid-column:1/-1;grid-row:2;justify-self:center;padding-top:0}
+  /* phones: route labels stay inside the screen */
+  .route{margin:0 16vw 0 12vw}
+  .stop b,.stop span{white-space:nowrap}
+  .j-map{padding-bottom:8vh}
+  .j-map .map-title{margin-top:16vh}
+  /* phones: place caption bottom-left, clear of the blue panel's corner */
+  .bleed-loc{left:8vw;right:auto;bottom:14vh;text-shadow:0 1px 18px rgba(23,35,59,.7)}
+  .bleed-loc-l{font-size:14px}
 }
 
 /* ===== ambient effects (js/fx.js builds birds, embers and the rawda horizon) ===== */
@@ -447,6 +526,19 @@ body.ui-light [data-ui]{color:var(--ink)}
 @keyframes fxFlick{0%,100%{opacity:.7;transform:scale(1)}14%{opacity:.95;transform:scale(1.05)}27%{opacity:.62}43%{opacity:1;transform:scale(1.08)}58%{opacity:.78;transform:scale(.98)}76%{opacity:.92;transform:scale(1.03)}}
 .fx-embers i{position:absolute;left:var(--x0);top:0;width:var(--s);height:var(--s);border-radius:50%;background:#FFD08A;box-shadow:0 0 6px 2px rgba(255,140,40,.75);opacity:0;animation:fxEmber var(--d) cubic-bezier(.3,.6,.6,1) var(--l) infinite}
 @keyframes fxEmber{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+/* evening: night sky in the corner of the plum block */
+.fx-night{position:absolute;top:0;right:0;width:clamp(150px,18vw,300px);aspect-ratio:1;pointer-events:none}
+.fx-night svg{width:100%;height:100%;display:block}
+/* corner plants: date palm + Sidra (Qatar's national tree), drawn by fx.js */
+.fx-corner{position:absolute;z-index:3;pointer-events:none;width:clamp(170px,20vw,360px);aspect-ratio:1}
+.fx-corner svg{width:100%;height:100%;display:block;overflow:visible}
+.fx-corner--tl{left:0;top:0}
+.fx-corner--br{right:0;bottom:0}
+.fx-corner--bl{left:0;bottom:0;transform:scaleX(-1)}  /* the bottom-right palm, mirrored */
+.fx-corner--map{left:0;top:0;width:clamp(190px,22vw,400px)}
+.fx-corner--map-br{right:0;bottom:0;width:clamp(190px,22vw,400px)}
+.j-map>*:not(.fx-corner){position:relative;z-index:1}
+@media (max-width:900px){.fx-corner{width:34vw}}
 /* concept: soft clouds + rawda horizon */
 .concept>*:not(.fx-clouds):not(.fx-rawda):not(.fx-birds){position:relative;z-index:1}
 .fx-clouds{position:absolute;inset:0 0 auto;height:60%;pointer-events:none}
@@ -454,6 +546,8 @@ body.ui-light [data-ui]{color:var(--ink)}
 .fx-clouds i:nth-child(1){top:8%;--w:38vw;--d:110s;--l:-30s}
 .fx-clouds i:nth-child(2){top:26%;--w:26vw;--d:80s;--l:-62s}
 .fx-clouds i:nth-child(3){top:2%;--w:30vw;--d:140s;--l:-100s}
+.fx-clouds--white i{background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0))}
+.quote .fx-clouds{height:45%}
 @keyframes fxCloud{to{transform:translateX(160vw)}}
 .fx-rawda{position:absolute;left:0;right:0;bottom:0;height:clamp(150px,26vh,260px);pointer-events:none}
 .fx-rawda svg{width:100%;height:100%;display:block}
@@ -463,6 +557,8 @@ body.ui-light [data-ui]{color:var(--ink)}
 }
 /* hero: points of interest on the photo */
 .hero-media{container-type:size}
+/* day photo: full width, never cropped top/bottom; scroll pans it upward (buildScroll) */
+#heroDay{height:max(100%,calc(100vw / 1.1117));container-type:size}
 .hero-spots{z-index:3}
 .hero-copy{pointer-events:none}.hero-copy a,.hero-copy button{pointer-events:auto}
 .spot{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(23,35,59,.2);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:pointer;color:var(--white)}
@@ -477,8 +573,9 @@ html.no-motion .journey-pin{height:auto;display:block}
 html.no-motion .journey-track{flex-wrap:wrap;height:auto;padding:16vh 10vw;row-gap:10vh}
 html.no-motion .j-map{height:auto}
 html.no-motion .hosp-copy{opacity:1}
-html.no-motion .hosp-media img{filter:brightness(.55)}
-html.no-motion .hosp-word{opacity:.25}
+html.no-motion .hosp-half{clip-path:none!important}
+html.no-motion .hosp-half--r{display:none}
+html.no-motion .hosp-shade,html.no-motion .hosp-btn,html.no-motion .hosp-word{opacity:1}
 html.no-motion .finale-pin{height:auto}
 html.no-motion .finale-media{position:relative;height:100vh}
 html.no-motion .finale-cta{bottom:auto;height:100vh}

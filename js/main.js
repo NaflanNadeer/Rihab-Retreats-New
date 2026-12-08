@@ -116,7 +116,8 @@ var WHATSAPP = '97460000565';
   var toggle = $('.toggle');
   toggle.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var day = b.dataset.time === 'day';
+    var day = b.dataset.time === 'day', night = $('#heroNight');
+    if (!day && night.dataset.src) { night.src = night.dataset.src; night.removeAttribute('data-src'); }   /* the 6 MB fire GIF loads only when asked for */
     $$('button', toggle).forEach(function (x) { x.classList.toggle('is-on', x === b); });
     toggle.classList.toggle('day', day);
     $('#heroDay').classList.toggle('is-on', day);
@@ -233,7 +234,8 @@ var WHATSAPP = '97460000565';
   gsap.set(ui, { opacity: 0 });
 
   /* hide every scroll-revealed text up front so nothing flashes */
-  var whenFonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  /* web fonts come from Google: wait for them, but never more than 0.7 s */
+  var whenFonts = Promise.race([document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), new Promise(function (r) { setTimeout(r, 700); })]);
   var heroImg = $('#heroDay img');
   var whenImg = new Promise(function (res) { if (heroImg.complete && heroImg.naturalWidth) res(); else { heroImg.onload = res; heroImg.onerror = res; } });
 
@@ -256,35 +258,46 @@ var WHATSAPP = '97460000565';
       var g = (i + 1) * gap;
       gsap.set(r, { width: aw + 2 * g, height: 0, top: baseY, yPercent: -100, xPercent: -50, borderRadius: (aw / 2 + g) + 'px ' + (aw / 2 + g) + 'px 0 0' });
     });
-    /* like a door: the arch waits for the first scroll, tap or key (or 5 s) */
-    var waitForVisitor = function () {
-      var done = false, evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-      var go = function () { if (done) return; done = true; evs.forEach(function (e) { removeEventListener(e, go); }); tl.resume(); };
-      evs.forEach(function (e) { addEventListener(e, go, { passive: true }); });
-      setTimeout(go, 5000);
+    /* like a door: the arch waits for the first scroll, tap or key (or 0.6 s) */
+    /* listen from the start, so a scroll made while the title is still animating counts too */
+    var evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'], asked = false, paused = false;
+    var go = function () {
+      asked = true;
+      if (!paused) return;
+      paused = false; evs.forEach(function (e) { removeEventListener(e, go); }); tl.resume();
     };
+    evs.forEach(function (e) { addEventListener(e, go, { passive: true }); });
+    var waitForVisitor = function () {
+      paused = true;
+      if (asked) { setTimeout(go, 0); return; }
+      setTimeout(go, 600);
+    };
+    /* keep the photo still on screen while the arch grows, so it lands exactly on the hero frame */
+    var winImg = $('img', win);
+    var holdImg = function () { var r = win.getBoundingClientRect(); winImg.style.left = -r.left + 'px'; winImg.style.top = -r.top + 'px'; };
+    holdImg();
     gsap.set('.pre-mark', { opacity: 0, scale: 0.6 });
     gsap.set('.pre-foot', { opacity: 0, y: 20 });
 
-    var tl = gsap.timeline();
+    var tl = gsap.timeline({ onUpdate: holdImg });
     tl.to('.pre-mark', { opacity: 1, scale: 1, duration: 1.2, ease: 'Out' }, 0.2)
-      .add(function () { textsIn($('.pre-title'), 0); textIn($('.pre-l'), 0.3); textIn($('.pre-r'), 0.3); }, 0.4)
-      .to('.pre-foot', { opacity: 1, y: 0, duration: 1.2, ease: 'Out' }, 0.7)
-      .to('.pre-frame', { opacity: 1, duration: 1.6, ease: 'Out' }, 0.9)
-      .to('.pre-ghost', { opacity: 1, duration: 2.4, ease: 'Out' }, 0.9)
-      .addPause(2.1, waitForVisitor)
-      .to(win, { height: ah, duration: 1.4, ease: 'InOut' }, 2.15)
-      .to(rings, { height: function (i) { return ah + (i + 1) * gap; }, duration: 1.5, ease: 'InOut', stagger: 0.08 }, 2.15)
-      .add(function () { textsOut($('.pre-title')); textOut($('.pre-l')); textOut($('.pre-r')); }, 3.3)
-      .to(['.pre-mark', '.pre-foot', '.pre-ghost', '.pre-frame', rings], { opacity: 0, duration: 0.6, ease: 'In' }, 3.3)
-      .to(win, { width: vw, height: vh, top: vh, borderRadius: '0px 0px 0 0', duration: 1.5, ease: 'InOut' }, 3.6)
+      .add(function () { gsap.set(['.pre-title', '.pre-l', '.pre-r'], { opacity: 1 }); textsIn($('.pre-title'), 0); textIn($('.pre-l'), 0.3); textIn($('.pre-r'), 0.3); }, 0.4)
+      .to('.pre-foot', { opacity: 1, y: 0, duration: 1, ease: 'Out' }, 0.6)
+      .to('.pre-frame', { opacity: 1, duration: 1.2, ease: 'Out' }, 0.6)
+      .to('.pre-ghost', { opacity: 1, duration: 1.6, ease: 'Out' }, 0.6)
+      .addPause(1.3, waitForVisitor)
+      .to(win, { height: ah, duration: 1.1, ease: 'InOut' }, 1.35)
+      .to(rings, { height: function (i) { return ah + (i + 1) * gap; }, duration: 1.2, ease: 'InOut', stagger: 0.06 }, 1.35)
+      .add(function () { textsOut($('.pre-title')); textOut($('.pre-l')); textOut($('.pre-r')); }, 2.2)
+      .to(['.pre-mark', '.pre-foot', '.pre-ghost', '.pre-frame', rings], { opacity: 0, duration: 0.5, ease: 'In' }, 2.2)
+      .to(win, { width: vw, height: vh, top: vh, borderRadius: '0px 0px 0 0', duration: 1.2, ease: 'InOut' }, 2.4)
       .add(function () {
         textsIn($('#heroCopy'), 0);
         gsap.fromTo(['.toggle', '.hero-cta'], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: DUR, ease: 'Out', stagger: 0.1, delay: 0.5 });
         gsap.to(ui, { opacity: 1, duration: 1.2, ease: 'Out', delay: 0.4 });
-      }, 4.75)
-      .set(pre, { display: 'none' }, 5.15)
-      .add(function () { lenis.start(); buildScroll(); }, 5.15);
+      }, 3.3)
+      .set(pre, { display: 'none' }, 3.6)
+      .add(function () { lenis.start(); buildScroll(); }, 3.6);
   }
 
   /* =====================================================
@@ -293,18 +306,19 @@ var WHATSAPP = '97460000565';
   function buildScroll() {
     var mm = gsap.matchMedia();
     var desk = window.matchMedia('(min-width: 901px)').matches;
-    var orbP = 0, amenOrbP = 0;
+    var orbP = 0, amenOrbP = 0, hospP = 0;
 
     /* ---- 1. hero: copy lifts away, the sky orb rises over the fire ---- */
     var orb = $('#orb');
-    var orbEnd = function () { return innerHeight / 2 - orb.offsetHeight / 2; };
-    var heroTl = gsap.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: '+=170%', pin: '#heroPin', scrub: 1, invalidateOnRefresh: true,
+    var orbEnd = function () { return 0; };   /* rests with its top on the top edge, photo visible in the corners */
+    var heroTl = gsap.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: '+=240%', pin: '#heroPin', scrub: 1, invalidateOnRefresh: true,
       onUpdate: function (s) { orbP = s.progress; } } });
-    heroTl.to('#heroCopy', { yPercent: -18, opacity: 0, ease: 'none', duration: 0.45 }, 0)
+    heroTl.to('#heroCopy', { yPercent: -18, opacity: 0, ease: 'none', duration: 0.4 }, 0)
       .to('.hero-spots', { opacity: 0, ease: 'none', duration: 0.25 }, 0)
-      .to('.hero-media', { scale: 1.12, ease: 'none', duration: 1 }, 0)
-      .fromTo(orb, { y: function () { return innerHeight; } }, { y: orbEnd, ease: 'none', duration: 0.85 }, 0.1)
-      .fromTo('#orbCopy', { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: 'Out', duration: 0.2 }, 0.8);
+      .to('#heroDay', { y: function () { return Math.min(0, innerHeight - $('#heroDay').offsetHeight); }, ease: 'none', duration: 0.55 }, 0)
+      .to('#heroNight', { scale: 1.08, ease: 'none', duration: 1 }, 0)
+      .fromTo(orb, { y: function () { return innerHeight; } }, { y: orbEnd, ease: 'none', duration: 0.8 }, 0.5)
+      .fromTo('#orbCopy', { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: 'Out', duration: 0.2 }, 1.15);
 
     /* ---- 2. reasons: tall image parallax handled by the generic parallax ---- */
 
@@ -313,13 +327,16 @@ var WHATSAPP = '97460000565';
     gsap.set(route, { strokeDasharray: rLen, strokeDashoffset: rLen });
     gsap.set('.stop', { opacity: 0, y: 14 });
     if (desk) {
-      var dist = function () { return track.scrollWidth - innerWidth; };
+      var jMap = $('.j-map');
+      var dist = function () { return jMap.offsetLeft - track.offsetLeft; };   /* stop with the map panel exactly filling the screen */
       hz = gsap.to(track, { x: function () { return -dist(); }, ease: 'none',
         scrollTrigger: { trigger: '#journey', start: 'top top', end: function () { return '+=' + dist(); }, pin: '#journeyPin', scrub: 1, invalidateOnRefresh: true } });
       gsap.to(route, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.j-map', containerAnimation: hz, start: 'left 70%', end: 'right right', scrub: true } });
       $$('.stop').forEach(function (s, k) {
         gsap.to(s, { opacity: 1, y: 0, duration: 1, ease: 'Out', scrollTrigger: { trigger: '.j-map', containerAnimation: hz, start: 'left ' + (55 - k * 9) + '%', toggleActions: 'play none none reverse' } });
       });
+      /* the section's palm + Sidra corners give way to the map's own hanging Sidra */
+      gsap.to('.journey-pin > .fx-corner', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.j-map', containerAnimation: hz, start: 'left 75%', end: 'left 25%', scrub: true } });
       gsap.fromTo('.j-img .fx-scene', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.j-img', containerAnimation: hz, start: 'left right', end: 'right left', scrub: true } });
     } else {
       gsap.to(route, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.route', start: 'top 85%', end: 'bottom 50%', scrub: true } });
@@ -330,6 +347,10 @@ var WHATSAPP = '97460000565';
     $$('[data-parallax]').forEach(function (img) {
       var w = img.closest('[data-parallax-wrap]');
       gsap.fromTo(img, { yPercent: -10 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
+    });
+    /* bleed clouds lift and part at different speeds as the section scrolls by */
+    $$('.bc-row').forEach(function (r, i) {
+      gsap.fromTo(r, { yPercent: 0 }, { yPercent: -(10 + i * 18), xPercent: (i ? 4 : -4), ease: 'none', scrollTrigger: { trigger: '.bleed', start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     gsap.fromTo('.bleed-media .fx-scene', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.bleed', start: 'top bottom', end: 'bottom top', scrub: true } });
 
@@ -342,22 +363,48 @@ var WHATSAPP = '97460000565';
         if (k !== curA) { curA = k; setAmen(k); }
       } } });
     amenTl.to({}, { duration: 0.8 })
-      .fromTo(aOrb, { y: function () { return innerHeight; } }, { y: function () { return innerHeight / 2 - aOrb.offsetHeight / 2; }, ease: 'none', duration: 0.2 });
+      .fromTo(aOrb, { y: function () { return innerHeight; } }, { y: function () {   /* stop as soon as the circle covers all four corners, so the evening title follows straight on (no empty cream hold) */
+        var r = aOrb.offsetHeight / 2;
+        return Math.sqrt(Math.max(0, r * r - innerWidth * innerWidth / 4)) - r - 20;
+      }, ease: 'none', duration: 0.2 });
 
     /* ---- 9. detail block slides in ---- */
     gsap.fromTo('.detail-block', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'InOut', scrollTrigger: { trigger: '.detail', start: 'top 75%' } });
 
-    /* ---- 11. hospitality: the giant word lifts, the story appears ---- */
-    var hospShown = false;
-    gsap.timeline({ scrollTrigger: { trigger: '.hosp', start: 'top top', end: '+=140%', pin: '#hospPin', scrub: 1,
+    /* ---- 11. hospitality (ERA-style): two panels rise into a cream frame and join, the window opens to full screen,
+           the title appears, the photo drifts up and the story comes in. Sidr and palm grow from the frame's corners. ---- */
+    var hospShown = false, hv = { l: 1, r: 1, open: 0, drift: 0 };
+    var hL = $('.hosp-half--l'), hR = $('.hosp-half--r'), hImgs = $$('.hosp-half img');
+    function hospDraw() {
+      var desk = innerWidth > 900, o = 1 - hv.open;
+      var t = (desk ? 18.5 : 20) * o, sd = (desk ? 22 : 7) * o, g = 0.3 * o, c = 50 + g;
+      hL.style.clipPath = 'inset(' + t + '% ' + c + '% ' + t + '% ' + sd + '%)';
+      hR.style.clipPath = 'inset(' + t + '% ' + sd + '% ' + t + '% ' + c + '%)';
+      hL.style.transform = 'translateY(' + (hv.l * 6) + 'vh)';
+      hR.style.transform = 'translateY(' + (hv.r * 30) + 'vh)';
+      var y = -hv.drift * 15;
+      hImgs.forEach(function (im) { im.style.transform = 'translateY(' + y + '%)'; });
+    }
+    hospDraw();
+    gsap.timeline({ scrollTrigger: { trigger: '.hosp', start: 'top top', end: '+=320%', pin: '#hospPin', scrub: 1,
       onUpdate: function (s) {
-        if (s.progress > 0.42 && !hospShown) { hospShown = true; textsIn($('#hospCopy'), 0); }
-        if (s.progress < 0.3 && hospShown) { hospShown = false; $$('[data-h],[data-a],[data-p]', $('#hospCopy')).forEach(textInit); }
+        hospP = s.progress;
+        if (s.progress > 0.74 && !hospShown) { hospShown = true; textsIn($('#hospCopy'), 0); }
+        if (s.progress < 0.6 && hospShown) { hospShown = false; $$('[data-h],[data-a],[data-p]', $('#hospCopy')).forEach(textInit); }
       } } })
-      .fromTo('#hospWord', { yPercent: 0, scale: 1 }, { yPercent: -60, scale: 0.86, opacity: 0, ease: 'none', duration: 0.5 }, 0)
-      .fromTo('.hosp-media img', { scale: 1.15, filter: 'brightness(1)' }, { scale: 1, filter: 'brightness(.55)', ease: 'none', duration: 1 }, 0)
-      .to('#hospCopy', { opacity: 1, duration: 0.15 }, 0.4)
-      .to({}, { duration: 0.2 });
+      .to(hv, { l: 0, ease: 'power2.out', duration: 0.26, onUpdate: hospDraw }, 0)
+      .to(hv, { r: 0, ease: 'power2.out', duration: 0.34, onUpdate: hospDraw }, 0)
+      .fromTo('.hosp-plant', { y: '15vh' }, { y: 0, ease: 'power2.out', duration: 0.26 }, 0)
+      .to(hv, { open: 1, ease: 'power1.inOut', duration: 0.28, onUpdate: hospDraw }, 0.36)
+      .to('.hosp-plant--l', { x: '-22vw', y: '18vh', scaleX: -1.8, scaleY: 1.8, rotation: -14, ease: 'power1.in', duration: 0.3 }, 0.36)
+      .to('.hosp-plant--r', { x: '22vw', y: '14vh', scale: 1.8, rotation: 12, ease: 'power1.in', duration: 0.3 }, 0.36)
+      .fromTo('#hospWord', { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'power2.out', duration: 0.14 }, 0.5)
+      .to(hv, { drift: 1, ease: 'none', duration: 0.36, onUpdate: hospDraw }, 0.64)
+      .to('#hospWord', { yPercent: -140, ease: 'none', duration: 0.24 }, 0.66)
+      .to('.hosp-shade', { opacity: 1, ease: 'none', duration: 0.16 }, 0.66)
+      .to('#hospCopy', { opacity: 1, duration: 0.08 }, 0.74)
+      .to('#hospBtn', { opacity: 1, duration: 0.1 }, 0.78)
+      .to({}, { duration: 0.06 });
 
     /* ---- 13. finale: the image folds up into a band, the footer appears ---- */
     var footShown = false;
@@ -399,8 +446,8 @@ var WHATSAPP = '97460000565';
       var hit = null;
       sections.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= 60 && r.bottom > 60) hit = s; });
       var light = !!hit && hit.dataset.bg === 'light';
-      if (hit && hit.id === 'top' && orbP > 0.62) light = true;
-      if (hit && hit.id === 'courts' && amenOrbP > 0.93) light = true;
+      if (hit && hit.id === 'courts' && amenOrbP > 0.98) light = true;
+      if (hit && hit.id === 'hosp' && hospP < 0.5) light = true;   /* cream frame around the panels */
       body.classList.toggle('ui-light', light);
     }
     lenis.on('scroll', onScroll); onScroll();

@@ -60,7 +60,7 @@
 <section class="hero" id="top" data-bg="dark">
   <div class="hero-pin" id="heroPin">
     <div class="hero-media">
-      <img class="hero-img" id="heroNight" src="images/hero.gif" alt="A fire burning in the fire pit at Al Maha Camp, ringed by sheepskin-covered stone seats" width="1376" height="768">
+      <img class="hero-img" id="heroNight" data-src="images/hero.gif" alt="A fire burning in the fire pit at Al Maha Camp, ringed by sheepskin-covered stone seats" width="1376" height="768">
       <div class="hero-img fx-scene is-on" id="heroDay"><div class="fx-sky" style="background-image:url(images/main-hero-sky.webp)"></div><img src="images/main-hero-fg.webp" alt="The outdoor majlis on the lawn at Al Maha Camp under a wide blue sky" width="1085" height="976"><div class="fx-birds" aria-hidden="true"></div><div class="fx-cover hero-spots" style="--ar:1.1117;--oy:.5"><button type="button" class="spot" style="left:9%;top:57%"><i></i><span class="cap">Tent majlis</span></button><button type="button" class="spot" style="left:62%;top:75%"><i></i><span class="cap">Outdoor majlis</span></button><button type="button" class="spot" style="left:71%;top:59%"><i></i><span class="cap">Wildlife park · oryx &amp; birds</span></button></div></div>
       <div class="hero-shade"></div>
     </div>
@@ -80,7 +80,7 @@
 
     <!-- the sky circle rises over the hero -->
     <div class="orb" id="orb" aria-hidden="true">
-      <svg class="orb-arc" viewBox="0 0 1000 1000"><defs><path id="arc" d="M60,500 a440,440 0 0,1 880,0"/></defs>
+      <svg class="orb-arc" viewBox="0 0 1000 1000"><defs><path id="arc" d="M90,500 a410,410 0 0,1 820,0"/></defs>
         <text><textPath href="#arc" startOffset="50%" text-anchor="middle">Three reasons to choose Rihab</textPath></text></svg>
     </div>
     <div class="orb-copy" id="orbCopy">
@@ -95,7 +95,7 @@
 <section class="reasons" id="reasons" data-bg="light">
   <div class="reasons-stage">
     <div class="reasons-titles" aria-live="polite">
-      <h2 class="big-title is-on" data-slide-title><span data-h>Never shared</span></h2>
+      <h2 class="big-title is-on" data-slide-title><span data-h>Yours alone</span></h2>
       <h2 class="big-title" data-slide-title><span data-h>Thirty-five</span> <span data-h>minutes away</span></h2>
       <h2 class="big-title" data-slide-title><span data-h>Fire, majlis,</span> <span data-h>sky</span></h2>
     </div>
@@ -108,23 +108,24 @@
       <div class="pager"><button type="button" class="pager-prev" aria-label="Previous">‹</button><b class="pager-n">1</b><i class="pager-bar"><b></b></i><b class="pager-t">3</b><button type="button" class="pager-next" aria-label="Next">›</button></div>
     </div>
     <div class="reasons-texts">
-      <p class="body is-on" data-slide-text>Every property is reserved for one family or group at a time. The gate closes behind you and the whole place is yours.</p>
+      <p class="body is-on" data-slide-text>One family or group at a time. Once the gate closes behind you, every tent, majlis and fire pit is yours until the morning coffee.</p>
       <p class="body" data-slide-text>Leave the towers behind for open sky and green meadow. Close enough for a weeknight, far enough to feel away.</p>
       <p class="body" data-slide-text>Firewood, charcoal and coffee ready on arrival. The evening is yours to shape, from sunset until the stars come out.</p>
     </div>
     <p class="cap reasons-cap" data-p>Reserved for one group,<br>never shared</p>
   </div>
-  <figure class="reasons-tall" data-parallax-wrap><div class="fx-scene" data-parallax><div class="fx-sky" style="background-image:url(images/maha-day-sky.webp)"></div><img src="images/maha-day-fg.webp" alt="The outdoor majlis on the lawn at Al Maha Camp under a wide blue sky" loading="lazy"><div class="fx-birds" aria-hidden="true"></div></div></figure>
 </section>
 
 <!-- ================= 3. QUOTE OVER IMAGE ================= -->
-<section class="quote" data-bg="dark">
-  <figure class="quote-media" data-parallax-wrap><img src="images/ghadha-3.webp" alt="A family majlis set out on the lawn at Ghadha Rest House" data-parallax loading="lazy"></figure>
+<section class="quote" data-bg="light">
+  <div class="fx-clouds fx-clouds--white" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fx-birds" aria-hidden="true"></div>
   <blockquote class="quote-copy">
     <span class="quote-mark" aria-hidden="true">“</span>
     <p class="quote-text" data-p>Children’s play areas, drivers’ majlis, full kitchens and bedrooms with their own bathrooms — made for families, so everyone has a place.</p>
     <footer class="cap" data-p>Your hosts<br>Rihab Retreats</footer>
   </blockquote>
+  <figure class="quote-media"><img src="images/host-fg.webp" alt="Ghatha Resort: striped tents, majlis seating on the lawn and the family pool" width="1160" height="912" loading="lazy"></figure>
 </section>
 
 <!-- ================= 4. CONCEPT ================= -->
@@ -141,6 +142,8 @@
 <!-- ================= 5. LOCATION (horizontal journey) ================= -->
 <section class="journey" id="journey" data-bg="light">
   <div class="journey-pin" id="journeyPin">
+    <div class="fx-corner fx-corner--tl" data-plant="palm" aria-hidden="true"></div>
+    <div class="fx-corner fx-corner--br" data-plant="sidr-up" aria-hidden="true"></div>
     <div class="journey-track" id="journeyTrack">
       <div class="j-panel j-title">
         <p class="cap spaced">Qatar</p>
@@ -153,6 +156,8 @@
         <a class="ring-btn" href="#" data-modal><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg><span class="cap">Plan<br>a stay</span></a>
       </div>
       <div class="j-panel j-map">
+        <div class="fx-corner fx-corner--map" data-plant="sidr-hang" aria-hidden="true"></div>
+        <div class="fx-corner fx-corner--map-br" data-plant="palm-up" aria-hidden="true"></div>
         <h2 class="map-title"><span data-h>The desert you wanted</span><em class="script" data-a>yours</em><span data-h>this weekend</span></h2>
         <div class="route">
           <svg viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path id="routePath" d="M10,190 C150,180 210,120 300,140 C380,158 360,110 440,112 C560,116 520,150 640,150 C760,150 760,100 880,96 C980,92 1010,140 1190,120"/></svg>
@@ -170,50 +175,51 @@
 <!-- ================= 6. FULL BLEED ================= -->
 <section class="bleed" data-bg="dark">
   <figure class="bleed-media" data-parallax-wrap><div class="fx-scene" data-parallax><div class="fx-sky" style="background-image:url(images/stone-garden-sky.webp)"></div><img src="images/stone-garden-fg.webp" alt="The garden at the Stone Chalet in Rawdat Rashid, benches around a pebble circle" loading="lazy"><div class="fx-birds" aria-hidden="true"></div></div></figure>
-  <p class="cap bleed-cap">Rawdat Rashid<br>Qatar</p>
+  <div class="bleed-clouds" aria-hidden="true"><div class="bc-row bc-row--1"><div class="bc-track"><img src="images/rr-wisp-1.webp" alt="" loading="lazy"><img src="images/rr-wisp-3.webp" alt="" loading="lazy"><img src="images/rr-wisp-5.webp" alt="" loading="lazy"><img src="images/rr-wisp-2.webp" alt="" loading="lazy"><img src="images/rr-wisp-4.webp" alt="" loading="lazy"><img src="images/rr-wisp-6.webp" alt="" loading="lazy"><img src="images/rr-wisp-1.webp" alt="" loading="lazy"><img src="images/rr-wisp-3.webp" alt="" loading="lazy"><img src="images/rr-wisp-5.webp" alt="" loading="lazy"><img src="images/rr-wisp-2.webp" alt="" loading="lazy"><img src="images/rr-wisp-4.webp" alt="" loading="lazy"><img src="images/rr-wisp-6.webp" alt="" loading="lazy"></div></div><div class="bc-row bc-row--2"><div class="bc-track"><img src="images/rr-wisp-4.webp" alt="" loading="lazy"><img src="images/rr-wisp-6.webp" alt="" loading="lazy"><img src="images/rr-wisp-2.webp" alt="" loading="lazy"><img src="images/rr-wisp-5.webp" alt="" loading="lazy"><img src="images/rr-wisp-1.webp" alt="" loading="lazy"><img src="images/rr-wisp-3.webp" alt="" loading="lazy"><img src="images/rr-wisp-4.webp" alt="" loading="lazy"><img src="images/rr-wisp-6.webp" alt="" loading="lazy"><img src="images/rr-wisp-2.webp" alt="" loading="lazy"><img src="images/rr-wisp-5.webp" alt="" loading="lazy"><img src="images/rr-wisp-1.webp" alt="" loading="lazy"><img src="images/rr-wisp-3.webp" alt="" loading="lazy"></div></div></div>
+  <div class="bleed-fade" aria-hidden="true"></div>
+  <div class="bleed-loc"><i class="vline"></i><div><p class="cap" data-p>Rawdat Rashid,<br>Salwa Road</p><p class="bleed-loc-l" data-p>35 minutes from Doha</p><p class="bleed-loc-l" data-p>Qatar</p></div></div>
 </section>
 
 <!-- ================= 7. RETREATS (slider) ================= -->
 <section class="retreats" id="retreats" data-bg="light">
+  <div class="rt-stage">
   <div class="rt-head">
     <div class="rt-titles">
       <h2 class="rt-title is-on" data-rt-title><span data-h>Ghatha</span> <span class="plus">+</span> <span data-h>Resort</span></h2>
-      <h2 class="rt-title" data-rt-title><span data-h>Al Rihla</span> <span class="plus">+</span> <span data-h>Camp</span></h2>
       <h2 class="rt-title" data-rt-title><span data-h>Al Maha</span> <span class="plus">+</span> <span data-h>Camp</span></h2>
       <h2 class="rt-title" data-rt-title><span data-h>Stone</span> <span class="plus">+</span> <span data-h>Chalet</span></h2>
-      <h2 class="rt-title" data-rt-title><span data-h>Events</span> <span class="plus">+</span> <span data-h>Occasions</span></h2>
+      <h2 class="rt-title" data-rt-title><span data-h>Al Rihla</span> <span class="plus">+</span> <span data-h>Camp</span></h2>
     </div>
-    <div class="pager" id="rtPager"><button type="button" class="pager-prev" aria-label="Previous retreat">‹</button><b class="pager-n">1</b><i class="pager-bar"><b></b></i><b class="pager-t">5</b><button type="button" class="pager-next" aria-label="Next retreat">›</button></div>
+    <div class="pager" id="rtPager"><button type="button" class="pager-prev" aria-label="Previous retreat">‹</button><b class="pager-n">1</b><i class="pager-bar"><b></b></i><b class="pager-t">4</b><button type="button" class="pager-next" aria-label="Next retreat">›</button></div>
   </div>
 
   <div class="rt-body" data-slider id="rtSlider">
     <div class="rt-stats">
       <dl class="is-on" data-rt-panel><div><dt class="cap">Bedrooms</dt><dd>2</dd></div><div><dt class="cap">Majlis</dt><dd>3</dd></div><div><dt class="cap">Stay</dt><dd class="sm">Overnight · Day use</dd></div></dl>
-      <dl data-rt-panel><div><dt class="cap">Open</dt><dd>10 AM <span class="dash"></span> 4 AM</dd></div><div><dt class="cap">Bathrooms</dt><dd>3</dd></div><div><dt class="cap">Stay</dt><dd class="sm">Private day stay</dd></div></dl>
       <dl data-rt-panel><div><dt class="cap">Majlis lounges</dt><dd>2</dd></div><div><dt class="cap">Guests each</dt><dd>20</dd></div><div><dt class="cap">Stay</dt><dd class="sm">Overnight</dd></div></dl>
       <dl data-rt-panel><div><dt class="cap">Bedrooms</dt><dd>3</dd></div><div><dt class="cap">Living rooms</dt><dd>2</dd></div><div><dt class="cap">Stay</dt><dd class="sm">Overnight · Day use</dd></div></dl>
-      <dl data-rt-panel><div><dt class="cap">Where</dt><dd class="sm">Any property</dd></div><div><dt class="cap">When</dt><dd class="sm">Day or overnight</dd></div><div><dt class="cap">Who</dt><dd class="sm">Fully private</dd></div></dl>
+      <dl data-rt-panel><div><dt class="cap">Open</dt><dd>10 AM <span class="dash"></span> 4 AM</dd></div><div><dt class="cap">Bathrooms</dt><dd>3</dd></div><div><dt class="cap">Stay</dt><dd class="sm">Private day stay</dd></div></dl>
     </div>
     <div class="slider-view rt-view">
-      <figure class="slide is-on"><img src="images/ghadha-2.webp" alt="Ghatha Resort: tents, lawn and pool"></figure>
+      <figure class="slide is-on"><video class="rt-video" src="images/videos/ghatha.mp4" poster="images/videos/ghatha.webp" muted loop playsinline preload="metadata" aria-label="Ghatha Resort: video tour of the tents, lawn and pool"></video></figure>
+      <figure class="slide"><video class="rt-video" src="images/videos/al-maha.mp4" poster="images/videos/al-maha.webp" muted loop playsinline preload="metadata" aria-label="Al Maha Camp: video tour of the majlis lounges and outdoor seating"></video></figure>
+      <figure class="slide"><video class="rt-video" src="images/videos/stone-chalet.mp4" poster="images/videos/stone-chalet.webp" muted loop playsinline preload="metadata" aria-label="Stone Chalet: video tour of the chalet, garden and heated pool"></video></figure>
       <figure class="slide"><img src="images/rihla-1.webp" alt="Al Rihla Camp: the Bedouin tent"></figure>
-      <figure class="slide"><img src="images/maha-pergola.webp" alt="Al Maha Camp: the outdoor majlis under the palm-frond pergola"></figure>
-      <figure class="slide fx-pool"><img src="images/stone-pool.webp" alt="Stone Chalet: the heated pool"><img class="fx-ripple" src="images/stone-pool.webp" alt=""><i class="fx-caustic"></i></figure>
-      <figure class="slide"><img src="images/ghatha-night.webp" alt="Ghatha Resort lit up for an evening gathering, tents and a fire pit"></figure>
     </div>
     <div class="rt-texts">
       <div class="rt-text is-on" data-rt-panel><p class="body">A private family stay with spacious seating areas, real privacy and comfortable facilities: two bedrooms, three majlis, a pool and a children’s play area.</p><a class="pill" href="#" data-book="Ghatha Resort">Enquire about Ghatha</a></div>
-      <div class="rt-text" data-rt-panel><p class="body">Outdoor living with complete privacy: a Bedouin tent, a glass-fronted majlis and a fire pit, from 10 AM until 4 AM.</p><a class="pill" href="#" data-book="Al Rihla Camp">Enquire about Al Rihla</a></div>
       <div class="rt-text" data-rt-panel><p class="body">A family camp overlooking a wildlife park with oryx and birds. Two spacious majlis lounges for 20 guests each, an outdoor majlis, four more outdoor seating areas and a children’s play area.</p><a class="pill" href="#" data-book="Al Maha Camp">Enquire about Al Maha</a></div>
       <div class="rt-text" data-rt-panel><p class="body">A private getaway in Rawdat Rashid with comfortable spaces and a peaceful atmosphere: three bedrooms, a master with jacuzzi, a heated pool and two living rooms.</p><a class="pill" href="#" data-book="the Stone Chalet">Enquire about the Chalet</a></div>
-      <div class="rt-text" data-rt-panel><p class="body">Birthdays, Eid and family celebrations with your people and no one else. We prepare the majlis, the fire and the BBQ.</p><a class="pill" href="#" data-book="an event">Plan an occasion</a></div>
+      <div class="rt-text" data-rt-panel><p class="body">Outdoor living with complete privacy: a Bedouin tent, a glass-fronted majlis and a fire pit, from 10 AM until 4 AM.</p><a class="pill" href="#" data-book="Al Rihla Camp">Enquire about Al Rihla</a></div>
     </div>
+  </div>
   </div>
 
   <i class="vline rt-line"></i>
   <p class="cap rt-cap" data-p>A place to gather —<br>and to return to</p>
   <h2 class="statement" data-p>Four private retreats, from a garden rest house to a stone chalet with a heated pool — each one reserved for a single group, from the first coffee to the last ember.</h2>
   <span class="mark rt-mark"></span>
+  <div class="fx-corner fx-corner--bl" data-plant="palm-up" aria-hidden="true"></div>
 </section>
 
 <!-- ================= 8. AMENITIES (sticky list) ================= -->
@@ -247,12 +253,15 @@
     <h2 class="tower"><span data-h>The</span><span data-h>evening</span><span data-h>is</span><em class="script" data-a>yours</em></h2>
   </div>
   <div class="detail">
-    <div class="detail-block"><figure class="detail-img" data-parallax-wrap><img src="images/maha-kitchen.webp" alt="The outdoor kitchen and BBQ under the palm-frond pergola at Al Maha Camp, at sunset" data-parallax loading="lazy"></figure></div>
+    <figure class="detail-hero" data-parallax-wrap><img src="images/maha-pergola.webp" alt="The pergola and outdoor kitchen at Al Maha Camp at sunset" data-parallax loading="lazy"></figure>
+    <div class="detail-left">
+      <div class="detail-block"><div class="fx-night" aria-hidden="true"></div><figure class="detail-img" data-parallax-wrap><video src="images/videos/evening-tea.mp4" poster="images/videos/evening-tea.webp" autoplay muted loop playsinline preload="metadata" aria-label="Tea being poured for the evening at the camp" data-parallax></video></figure></div>
+      <ul class="tick cap detail-list" data-p><li>Check-in from 3 PM</li><li>Check-out 12 PM</li><li>Day use: any 12 hours</li></ul>
+    </div>
     <div class="detail-copy">
-      <h3 class="h3 upper" data-p>Every detail is ready before you arrive — so the evening feels easy from the first cup.</h3>
-      <p class="body" data-p>Firewood, charcoal and coffee on arrival. Sheepskin-covered stones around the fire pit. BBQ grill, outdoor kitchen, private parking and a drivers’ majlis.</p>
-      <ul class="tick cap" data-p><li>Check-in from 3 PM</li><li>Check-out 12 PM</li><li>Day use: any 12 hours</li></ul>
-      <a class="ring-btn" href="#retreats"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg><span class="cap">View our<br>retreats</span></a>
+      <h3 class="h3 upper detail-title" data-p>Every detail is ready before you arrive — so the evening feels easy from the first cup.</h3>
+      <p class="body detail-text" data-p>Firewood, charcoal and coffee on arrival. Sheepskin-covered stones around the fire pit. BBQ grill, outdoor kitchen, private parking and a drivers’ majlis.</p>
+      <a class="ring-btn detail-btn" href="#retreats"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg><span class="cap">View our<br>retreats</span></a>
     </div>
   </div>
 </section>
@@ -271,22 +280,25 @@
     </div>
     <div class="pager"><button type="button" class="pager-prev" aria-label="Previous">‹</button><b class="pager-n">1</b><i class="pager-bar"><b></b></i><b class="pager-t">7</b><button type="button" class="pager-next" aria-label="Next">›</button></div>
   </div>
-  <div class="gal-pair">
-    <figure class="gal-a" data-parallax-wrap><img src="images/stone-4.webp" alt="Stone Chalet bedroom" data-parallax loading="lazy"></figure>
-    <figure class="gal-b" data-parallax-wrap><img src="images/stone-5.webp" alt="Stone Chalet living room with projector" data-parallax loading="lazy"></figure>
-  </div>
 </section>
 
 <!-- ================= 11. HOSPITALITY (giant word) ================= -->
-<section class="hosp" data-bg="dark">
+<section class="hosp" id="hosp" data-bg="dark">
   <div class="hosp-pin" id="hospPin">
-    <figure class="hosp-media"><img src="images/maha-4.webp" alt="Sheepskin-covered stones around the Al Maha fire pit" loading="lazy"></figure>
+    <div class="hosp-win" id="hospWin">
+      <div class="hosp-half hosp-half--l"><img src="images/stone-lounge.webp" alt="The open-plan lounge and kitchen at the Stone Chalet" loading="lazy"></div>
+      <div class="hosp-half hosp-half--r" aria-hidden="true"><img src="images/stone-lounge.webp" alt="" loading="lazy"></div>
+      <div class="hosp-shade" aria-hidden="true"></div>
+    </div>
+    <div class="fx-corner hosp-plant hosp-plant--l" data-plant="sidr-up" aria-hidden="true"></div>
+    <div class="fx-corner hosp-plant hosp-plant--r" data-plant="palm-up" aria-hidden="true"></div>
     <h2 class="hosp-word" id="hospWord">Hospitality</h2>
     <div class="hosp-copy" id="hospCopy">
+      <i class="hosp-rule" aria-hidden="true"></i>
       <h3 class="h3 upper light" data-p>Hosted the way you’d host family. Message us, confirm your date, and arrive to a place that is ready and reserved for you.</h3>
       <p class="cap light" data-p>Booking, in three messages<br>WhatsApp · Confirm · Arrive</p>
-      <a class="ring-btn light" href="#" data-modal><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg><span class="cap">Book<br>now</span></a>
     </div>
+    <a class="ring-btn light hosp-btn" id="hospBtn" href="#" data-modal><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg><span class="cap">Book<br>now</span></a>
   </div>
 </section>
 

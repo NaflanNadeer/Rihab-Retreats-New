@@ -40,6 +40,20 @@
     }
   });
 
+  /* ---- videos: the retreats slider plays only the slide on show, and only while visible ---- */
+  var rtView = document.querySelector('#rtSlider .rt-view'), rtSeen = false;
+  function syncRt() {
+    each('#rtSlider .rt-video', function (v) {
+      var on = rtSeen && !still && v.closest('.slide').classList.contains('is-on');
+      if (on) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause();
+    });
+  }
+  if (rtView) {
+    new MutationObserver(syncRt).observe(rtView, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { rtSeen = es[0].isIntersecting; syncRt(); }, { threshold: 0.2 }).observe(rtView);
+  }
+  if (still) each('video[autoplay]', function (v) { v.removeAttribute('autoplay'); v.pause(); });
+
   /* ================= the rawda horizon ================= */
   var NS = 'http://www.w3.org/2000/svg';
   var INK = '#17233B', PLUM = '#340C24', SKY = '#B5CEDB';
@@ -161,6 +175,133 @@
       el('path', { d: 'M0 0 C-2 -8 -6 -12 -9 -15 M0 0 C0 -9 1 -14 2 -19 M0 0 C2 -7 6 -11 10 -13', stroke: '#7C8F6C', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round' }, t);
     }
   }
+
+  /* ---- evening: crescent moon, twinkling stars, a shooting star ---- */
+  each('.fx-night', function (box) {
+    var svg = el('svg', { viewBox: '0 0 200 200', focusable: 'false' }, box);
+    var defs = el('defs', {}, svg);
+    var mg = el('radialGradient', { id: 'nightGlow' }, defs);
+    el('stop', { offset: '0', 'stop-color': '#F3F3EC', 'stop-opacity': '.28' }, mg);
+    el('stop', { offset: '1', 'stop-color': '#F3F3EC', 'stop-opacity': '0' }, mg);
+    var tail = el('linearGradient', { id: 'nightTail', x1: '0', x2: '1' }, defs);
+    el('stop', { offset: '0', 'stop-color': '#F3F3EC', 'stop-opacity': '0' }, tail);
+    el('stop', { offset: '1', 'stop-color': '#F3F3EC', 'stop-opacity': '.9' }, tail);
+    /* moon: a crescent cut from a disc, with a slow breathing glow */
+    var mask = el('mask', { id: 'nightMoon' }, defs);
+    el('circle', { cx: 132, cy: 62, r: 22, fill: '#fff' }, mask);
+    el('circle', { cx: 142, cy: 55, r: 19, fill: '#000' }, mask);
+    var glow = el('circle', { cx: 130, cy: 64, r: 46, fill: 'url(#nightGlow)' }, svg);
+    anim(glow, 'r', '42;52;42', 6);
+    var moon = el('g', {}, svg);
+    el('circle', { cx: 132, cy: 62, r: 22, fill: '#F3F3EC', mask: 'url(#nightMoon)' }, moon);
+    spin(moon, '-4 132 62;4 132 62;-4 132 62', 14);
+    /* stars: four-point sparkles and dots */
+    for (var k = 0; k < 16; k++) {
+      var x = rnd(14, 190), y = rnd(10, 180);
+      if (Math.hypot(x - 132, y - 62) < 34) continue;
+      var big = rnd(0, 1) < 0.35, s = big ? rnd(3, 5) : rnd(0.8, 1.6);
+      var star = big
+        ? el('path', { d: 'M' + x + ' ' + (y - s) + ' Q' + x + ' ' + y + ' ' + (x + s) + ' ' + y + ' Q' + x + ' ' + y + ' ' + x + ' ' + (y + s) + ' Q' + x + ' ' + y + ' ' + (x - s) + ' ' + y + ' Q' + x + ' ' + y + ' ' + x + ' ' + (y - s) + 'Z', fill: '#F3F3EC' }, svg)
+        : el('circle', { cx: x, cy: y, r: s, fill: '#F3F3EC' }, svg);
+      star.setAttribute('opacity', rnd(0.35, 0.9).toFixed(2));
+      anim(star, 'opacity', '.15;.95;.15', rnd(2.2, 4.8).toFixed(2), -rnd(0, 4));
+    }
+    /* a shooting star every few seconds */
+    if (!still) {
+      var shot = el('g', { opacity: 0 }, svg);
+      el('line', { x1: -34, y1: 0, x2: 0, y2: 0, stroke: 'url(#nightTail)', 'stroke-width': 1.4, 'stroke-linecap': 'round' }, shot);
+      el('circle', { cx: 0, cy: 0, r: 1.4, fill: '#F3F3EC' }, shot);
+      el('animateMotion', { path: 'M40 30 L150 120', rotate: 'auto', dur: '9s', keyPoints: '0;0;1;1', keyTimes: '0;.7;.82;1', calcMode: 'linear', repeatCount: 'indefinite' }, shot);
+      el('animate', { attributeName: 'opacity', values: '0;0;1;0;0', keyTimes: '0;.7;.74;.82;1', dur: '9s', repeatCount: 'indefinite' }, shot);
+    }
+  });
+
+  /* ---- corner plants: date palm fronds and Sidra branches ---- */
+  var LEAF = ['#6F8456', '#5C7048', '#82966A'];
+  function quad(a, c, b, t) {   /* point + tangent on a quadratic curve */
+    var u = 1 - t;
+    return { x: u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], y: u * u * a[1] + 2 * u * t * c[1] + t * t * b[1],
+      dx: 2 * u * (c[0] - a[0]) + 2 * t * (b[0] - c[0]), dy: 2 * u * (c[1] - a[1]) + 2 * t * (b[1] - c[1]) };
+  }
+  function frond(p, a, c, b, len, sway, dur) {
+    var f = el('g', {}, p);
+    el('path', { d: 'M' + a + ' Q' + c + ' ' + b, stroke: '#7A6A45', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, f);
+    for (var t = 0.1; t <= 0.98; t += 0.035) {
+      var q = quad(a, c, b, t), ang = Math.atan2(q.dy, q.dx), l = len * (1.05 - t * 0.6);
+      [-1, 1].forEach(function (side) {
+        var la = ang + side * (0.75 + rnd(-0.12, 0.12)) + 0.35;   /* leaflets droop with gravity */
+        var x2 = q.x + Math.cos(la) * l, y2 = q.y + Math.sin(la) * l;
+        var lf = el('path', { d: 'M' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' Q' + ((q.x + x2) / 2 + side * 3).toFixed(1) + ' ' + ((q.y + y2) / 2 - 3).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1),
+          stroke: LEAF[Math.floor(rnd(0, 3))], 'stroke-width': rnd(2.2, 3.4).toFixed(1), fill: 'none', 'stroke-linecap': 'round' }, f);
+        if (rnd(0, 1) < 0.25) spin(lf, '-3 ' + q.x.toFixed(0) + ' ' + q.y.toFixed(0) + ';4 ' + q.x.toFixed(0) + ' ' + q.y.toFixed(0) + ';-3 ' + q.x.toFixed(0) + ' ' + q.y.toFixed(0), rnd(2, 3.4).toFixed(1), -rnd(0, 3));
+      });
+    }
+    var A = a[0] + ' ' + a[1];
+    spin(f, -sway + ' ' + A + ';' + sway + ' ' + A + ';' + -sway + ' ' + A, dur, -rnd(0, dur));
+    return f;
+  }
+  function dates(p, x, y) {
+    var d = el('g', {}, p);
+    el('path', { d: 'M' + x + ' ' + y + ' C' + (x + 10) + ' ' + (y + 30) + ' ' + (x + 4) + ' ' + (y + 60) + ' ' + (x + 8) + ' ' + (y + 86), stroke: '#B9873E', 'stroke-width': 2.4, fill: 'none' }, d);
+    for (var k = 0; k < 34; k++) {
+      var t = rnd(0.35, 1), sx = x + 8 * t + rnd(-16, 16) * t, sy = y + 86 * t + rnd(-6, 10);
+      el('ellipse', { cx: sx.toFixed(1), cy: sy.toFixed(1), rx: 3.2, ry: 4.6, fill: ['#C58A2E', '#A9601E', '#D9A548'][k % 3],
+        transform: 'rotate(' + rnd(-25, 25).toFixed(0) + ' ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')' }, d);
+    }
+    spin(d, '-5 ' + x + ' ' + y + ';6 ' + x + ' ' + y + ';-5 ' + x + ' ' + y, 4.2, -1);
+  }
+  /* Sidra: a zig-zag stem with small round three-veined leaves and orange nabq fruit */
+  function sidraBranch(p, a, c, b, depth) {
+    var br = el('g', {}, p), pts = [], n = 9;
+    for (var i = 0; i <= n; i++) {
+      var q = quad(a, c, b, i / n), nx = -q.dy, ny = q.dx, m = Math.hypot(nx, ny) || 1, z = (i % 2 ? 1 : -1) * 4;
+      pts.push([q.x + nx / m * z, q.y + ny / m * z, Math.atan2(q.dy, q.dx)]);
+    }
+    el('polyline', { points: pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '), stroke: '#6B5A3E', 'stroke-width': depth ? 2.2 : 3.2, fill: 'none', 'stroke-linejoin': 'round' }, br);
+    pts.forEach(function (q, i) {
+      if (i === 0) return;
+      var side = i % 2 ? 1 : -1, la = q[2] + side * 1.0, lx = q[0] + Math.cos(la) * 12, ly = q[1] + Math.sin(la) * 12;
+      var leaf = el('g', {}, br), deg = (la * 180 / Math.PI).toFixed(0);
+      el('ellipse', { cx: lx.toFixed(1), cy: ly.toFixed(1), rx: 11, ry: 7.5, fill: LEAF[i % 3], transform: 'rotate(' + deg + ' ' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ')' }, leaf);
+      el('path', { d: 'M' + (lx - Math.cos(la) * 8).toFixed(1) + ' ' + (ly - Math.sin(la) * 8).toFixed(1) + ' L' + (lx + Math.cos(la) * 8).toFixed(1) + ' ' + (ly + Math.sin(la) * 8).toFixed(1), stroke: '#C9D3B4', 'stroke-width': 0.8, opacity: 0.8 }, leaf);
+      spin(leaf, '-6 ' + q[0].toFixed(0) + ' ' + q[1].toFixed(0) + ';7 ' + q[0].toFixed(0) + ' ' + q[1].toFixed(0) + ';-6 ' + q[0].toFixed(0) + ' ' + q[1].toFixed(0), rnd(2.2, 3.6).toFixed(1), -rnd(0, 3));
+      if (rnd(0, 1) < 0.35) {
+        var fx = q[0] - side * Math.cos(q[2] + side) * 7, fy = q[1] - side * Math.sin(q[2] + side) * 7;
+        el('circle', { cx: fx.toFixed(1), cy: fy.toFixed(1), r: rnd(4, 5.5).toFixed(1), fill: rnd(0, 1) < 0.5 ? '#D98B2B' : '#B9541F' }, br);
+      }
+      if (!depth && (i === 3 || i === 6)) {   /* one level of side shoots */
+        var s = side * -1, L = 70 - i * 4;
+        sidraBranch(br, [q[0], q[1]], [q[0] + Math.cos(q[2] + s * 0.7) * L * 0.5, q[1] + Math.sin(q[2] + s * 0.7) * L * 0.5],
+          [q[0] + Math.cos(q[2] + s * 0.9) * L, q[1] + Math.sin(q[2] + s * 0.9) * L + 10], 1);
+      }
+    });
+    var A = a[0] + ' ' + a[1];
+    spin(br, '-2 ' + A + ';2.5 ' + A + ';-2 ' + A, depth ? 4.5 : 7, -rnd(0, 6));
+    return br;
+  }
+
+  each('.fx-corner', function (box) {
+    var svg = el('svg', { viewBox: '0 0 400 400', focusable: 'false' }, box), kind = box.getAttribute('data-plant');
+    if (kind === 'palm') {
+      frond(svg, [-30, -20], [150, 0], [330, 110], 44, 2.5, 7);
+      frond(svg, [-30, -20], [110, 80], [200, 300], 40, 3, 8.5);
+      frond(svg, [-30, -20], [60, 120], [40, 360], 36, 2.2, 6.5);
+      frond(svg, [-30, -20], [200, -20], [390, 20], 34, 2, 9);
+      dates(svg, 60, 40);
+    } else if (kind === 'palm-up') {   /* young date palm rising from the bottom-right */
+      frond(svg, [430, 430], [300, 330], [120, 300], 40, 2.5, 7.5);
+      frond(svg, [430, 430], [350, 250], [250, 80], 42, 3, 8.5);
+      frond(svg, [430, 430], [420, 260], [400, 40], 36, 2.2, 6.5);
+      frond(svg, [430, 430], [260, 400], [60, 420], 32, 2, 9);
+      dates(svg, 330, 300);
+    } else if (kind === 'sidr-up') {
+      sidraBranch(svg, [430, 420], [300, 330], [150, 210], 0);
+      sidraBranch(svg, [430, 420], [380, 260], [300, 90], 0);
+    } else {   /* sidr-hang: hangs from the top-left like a branch over a wall */
+      sidraBranch(svg, [-20, -30], [140, 10], [260, 150], 0);
+      sidraBranch(svg, [-20, -30], [60, 120], [90, 300], 0);
+    }
+  });
 
   each('.fx-rawda', function (box) {
     var svg = el('svg', { viewBox: '0 0 1600 260', preserveAspectRatio: 'xMidYMax slice', focusable: 'false' }, box);
